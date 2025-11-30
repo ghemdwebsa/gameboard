@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gameboard - Hacked Done</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-dark-bg: #0A0A0A;
+            --color-terminal-green: #00FF00;
+            --color-hacked-red: #FF0000;
+        }
+
+        body {
+            margin: 0; padding: 20px; background-color: var(--color-dark-bg);
+            color: var(--color-terminal-green); font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem; display: flex; flex-direction: column;
+            justify-content: flex-start; align-items: flex-start;
+            min-height: 100vh; overflow-x: hidden; line-height: 1.4;
+            box-sizing: border-box;
+        }
+
+        .terminal-output {
+            width: 100%; white-space: pre-wrap; word-wrap: break-word;
+            animation: typing 6s steps(60, end) forwards;
+            overflow: hidden; border-right: .15em solid var(--color-terminal-green);
+            margin-bottom: 30px; animation-fill-mode: forwards;
+        }
+        .terminal-output.finished::after {
+            animation: none; background-color: transparent;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--color-terminal-green); }
+        }
+
+        .hacked-done-message {
+            font-size: 4rem; color: var(--color-hacked-red);
+            text-shadow: 0 0 15px var(--color-hacked-red);
+            font-family: 'Share Tech Mono', monospace; font-weight: bold;
+            text-align: center; width: 100%; opacity: 0;
+            transform: translateY(20px); transition: opacity 1s ease-out, transform 1s ease-out;
+            margin-top: 50px;
+        }
+
+        .hacked-done-message.show {
+            opacity: 1; transform: translateY(0);
+        }
+        
+        .continue-btn {
+            padding: 15px 30px; background-color: var(--color-terminal-green);
+            color: var(--color-dark-bg); border: none; border-radius: 8px;
+            font-size: 1.2rem; font-weight: bold; cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s; margin-top: 50px;
+            align-self: center; display: none;
+        }
+    </style>
+</head>
+<body>
+    <pre id="terminalOutput" class="terminal-output">
+C:\> Initializing secure connection...
+C:\> Attempting to bypass firewall...
+[SUCCESS] Firewall bypassed.
+C:\> Accessing user database...
+[WARNING] Unauthorized access detected.
+[ERROR] Database integrity compromised.
+C:\> Extracting user credentials...
+[INFO] Data stream encrypted. Decryption in progress...
+[SUCCESS] Decryption complete.
+C:\> Locating target profile 'Gameboard_User_101'...
+[SUCCESS] Profile found.
+C:\> Injecting custom user data...
+[ERROR] System resistance encountered. Retrying...
+[INFO] Overriding security protocols...
+[SUCCESS] Security protocols overridden.
+C:\> Finalizing user account setup...
+[SUCCESS] Account setup complete. Data secured.
+C:\> Connection terminated.
+C:\> System status: compromised.
+    </pre>
+
+    <div id="hackedDone" class="hacked-done-message">
+        HACKED DONE
+    </div>
+    
+    <button id="continueButton" class="continue-btn">GO TO DASHBOARD</button>
+
+    <script>
+        const terminalOutput = document.getElementById('terminalOutput');
+        const hackedDoneMessage = document.getElementById('hackedDone');
+        const continueButton = document.getElementById('continueButton');
+        const fullText = terminalOutput.textContent.trim();
+        terminalOutput.textContent = '';
+
+        let i = 0;
+        const typingSpeed = 30;
+
+        function typeWriter() {
+            if (i < fullText.length) {
+                let currentContent = fullText.substring(0, i + 1);
+                terminalOutput.textContent = currentContent;
+                
+                window.scrollTo(0, document.body.scrollHeight); 
+                i++;
+                setTimeout(typeWriter, typingSpeed);
+            } else {
+                terminalOutput.classList.add('finished');
+                setTimeout(() => {
+                    hackedDoneMessage.classList.add('show');
+                    continueButton.style.display = 'block';
+                    window.scrollTo(0, document.body.scrollHeight); 
+                }, 1000); 
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', typeWriter);
+        
+        continueButton.onclick = () => {
+             alert('Welcome to the Gameboard Dashboard!');
+             // window.location.href = "/dashboard.html"; 
+        };
+    </script>
+</body>
+</html>
